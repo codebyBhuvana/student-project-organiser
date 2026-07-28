@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Task execution</p>
+        <h1>Task Management</h1>
+        <p>Coordinate priorities, estimates, and delivery.</p>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h2>Create Task</h2>
+        <span class="chip">Checklist + comments ready</span>
+    </div>
+    <form method="post" class="form-grid">
+        <input type="text" name="title" placeholder="Task Title" required>
+        <select name="project_id">
+            {% for project in projects %}
+            <option value="{{ project['id'] }}">{{ project['name'] }}</option>
+            {% endfor %}
+        </select>
+        <input type="text" name="assignee" placeholder="Assign Member">
+        <select name="priority">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+        </select>
+        <select name="status">
+            <option value="To Do">To Do</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Review">Review</option>
+            <option value="Completed">Completed</option>
+        </select>
+        <input type="date" name="deadline">
+        <input type="number" name="estimated_hours" placeholder="Estimated Hours">
+        <input type="number" name="actual_hours" placeholder="Actual Hours">
+        <input type="number" name="progress" min="0" max="100" placeholder="Progress %">
+        <textarea name="comments" placeholder="Comments"></textarea>
+        <textarea name="checklist" placeholder="Checklist"></textarea>
+        <textarea name="subtasks" placeholder="Subtasks"></textarea>
+        <textarea name="history" placeholder="Task History"></textarea>
+        <button type="submit" class="btn btn-primary">Create Task</button>
+    </form>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h2>Active Tasks</h2>
+        <span class="chip">{{ tasks|length }} tracked</span>
+    </div>
+    <div class="project-list">
+        {% for task in tasks %}
+        <article class="project-card">
+            <div class="project-card__top">
+                <div>
+                    <h3>{{ task['title'] }}</h3>
+                    <p>Assigned to {{ task['assignee'] }}</p>
+                </div>
+                <span class="chip">{{ task['priority'] }}</span>
+            </div>
+            <div class="meta-grid">
+                <span><i class="fa-solid fa-calendar"></i> {{ task['deadline'] }}</span>
+                <span><i class="fa-solid fa-spinner"></i> {{ task['progress'] }}%</span>
+                <span><i class="fa-solid fa-hourglass-half"></i> {{ task['estimated_hours'] }}h</span>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Decision support</p>
+        <h1>Reports</h1>
+        <p>Track health, completion, and productivity trends.</p>
+    </div>
+</div>
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>{{ report['project_completion'] if report else 0 }}%</h3>
+        <p>Project Completion</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ report['task_completion'] if report else 0 }}%</h3>
+        <p>Task Completion</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ report['productivity_score'] if report else 0 }}</h3>
+        <p>Productivity Score</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ report['pending_work'] if report else 0 }}</h3>
+        <p>Pending Work</p>
+    </div>
+</div>
+<div class="content-grid">
+    <section class="panel panel-large">
+        <div class="panel-header">
+            <h2>Performance Overview</h2>
+        </div>
+        <canvas id="reportChart"></canvas>
+    </section>
+    <section class="panel">
+        <div class="panel-header">
+            <h2>Projects Summary</h2>
+        </div>
+        {% for project in projects %}
+        <div class="list-item">
+            <div>
+                <strong>{{ project['name'] }}</strong>
+                <p>{{ project['status'] }}</p>
+            </div>
+            <span class="chip">{{ project['progress'] }}%</span>
+        </div>
+        {% endfor %}
+    </section>
+</div>
+<script>
+  const reportCtx = document.getElementById('reportChart');
+  if (reportCtx) {
+      new Chart(reportCtx, {
+          type: 'doughnut',
+          data: {
+              labels: ['Completed','Pending','Review'],
+              datasets:[{data:[75, 15, 10], backgroundColor:['#4f8cff','#7af0c1','#ffc857']}] 
+          },
+          options: { responsive: true }
+      });
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Portfolio-ready project hub</p>
+        <h1>Project Management</h1>
+        <p>Create, track, and archive student initiatives with confidence.</p>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h2>Create Project</h2>
+        <span class="chip">MVC-ready</span>
+    </div>
+    <form method="post" class="form-grid">
+        <input type="text" name="name" placeholder="Project Name" required>
+        <input type="text" name="description" placeholder="Description">
+        <input type="text" name="category" placeholder="Category">
+        <select name="priority">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+        </select>
+        <input type="date" name="start_date">
+        <input type="date" name="end_date">
+        <select name="status">
+            <option value="In Progress" selected>In Progress</option>
+            <option value="Completed">Completed</option>
+            <option value="Planning">Planning</option>
+        </select>
+        <input type="text" name="faculty_guide" placeholder="Faculty Guide">
+        <input type="text" name="project_manager" placeholder="Project Manager">
+        <input type="text" name="team_members" placeholder="Team Members">
+        <input type="number" name="progress" min="0" max="100" placeholder="Progress %">
+        <button type="submit" class="btn btn-primary">Create Project</button>
+    </form>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h2>Projects</h2>
+        <span class="chip">{{ projects|length }} total</span>
+    </div>
+    <div class="project-list">
+        {% for project in projects %}
+        <article class="project-card">
+            <div class="project-card__top">
+                <div>
+                    <h3>{{ project['name'] }}</h3>
+                    <p>{{ project['description'] }}</p>
+                </div>
+                <span class="chip">{{ project['priority'] }}</span>
+            </div>
+            <div class="meta-grid">
+                <span><i class="fa-solid fa-tag"></i> {{ project['category'] }}</span>
+                <span><i class="fa-solid fa-user"></i> {{ project['project_manager'] }}</span>
+                <span><i class="fa-solid fa-users"></i> {{ project['team_members'] }}</span>
+            </div>
+            <div class="progress-bar"><span style="width: {{ project['progress'] }}%"></span></div>
+            <div class="card-actions">
+                <a href="{{ url_for('main.edit_project', project_id=project['id']) }}" class="btn btn-secondary">Edit</a>
+                <form method="post" action="{{ url_for('main.archive_project_route', project_id=project['id']) }}">
+                    <button class="btn btn-danger" type="submit">Archive</button>
+                </form>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

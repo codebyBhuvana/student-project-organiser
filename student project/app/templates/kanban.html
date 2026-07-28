@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Drag and drop planning</p>
+        <h1>Kanban Board</h1>
+        <p>Move work smoothly between stages.</p>
+    </div>
+</div>
+<div class="kanban-grid">
+    {% for status in ['To Do','In Progress','Review','Completed'] %}
+    <section class="kanban-column">
+        <div class="panel-header">
+            <h2>{{ status }}</h2>
+            <span class="chip">{{ tasks|selectattr('status', 'equalto', status)|list|length }}</span>
+        </div>
+        {% for task in tasks if task['status'] == status %}
+        <article class="kanban-card">
+            <h3>{{ task['title'] }}</h3>
+            <p>{{ task['assignee'] }}</p>
+            <form method="post" action="{{ url_for('main.update_task_status_route', task_id=task['id']) }}">
+                <select name="status" onchange="this.form.submit()">
+                    <option value="To Do" {% if status=='To Do' %}selected{% endif %}>To Do</option>
+                    <option value="In Progress" {% if status=='In Progress' %}selected{% endif %}>In Progress</option>
+                    <option value="Review" {% if status=='Review' %}selected{% endif %}>Review</option>
+                    <option value="Completed" {% if status=='Completed' %}selected{% endif %}>Completed</option>
+                </select>
+            </form>
+        </article>
+        {% endfor %}
+    </section>
+    {% endfor %}
+</div>
+{% endblock %}

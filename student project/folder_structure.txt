@@ -1,0 +1,34 @@
+student-project-dashboard/
+├── app/
+│   ├── __init__.py
+│   ├── database.py
+│   ├── routes.py
+│   ├── static/
+│   │   ├── css/
+│   │   │   └── styles.css
+│   │   └── js/
+│   │       └── main.js
+│   └── templates/
+│       ├── base.html
+│       ├── login.html
+│       ├── register.html
+│       ├── forgot_password.html
+│       ├── dashboard.html
+│       ├── projects.html
+│       ├── tasks.html
+│       ├── kanban.html
+│       ├── calendar.html
+│       ├── team.html
+│       ├── messages.html
+│       ├── reports.html
+│       ├── settings.html
+│       └── search.html
+├── requirements.txt
+├── run.py
+├── README.md
+├── schema_mysql.sql
+├── sample_data.sql
+├── api_docs.md
+├── ER_diagram.md
+├── deployment_guide.md
+└── .gitignore

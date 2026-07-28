@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Project Management Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+        {% if current_user.is_authenticated %}
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div>
+                    <h3>Student Desk</h3>
+                    <p>Project OS</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="{{ url_for('main.dashboard') }}"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+                <a href="{{ url_for('main.projects') }}"><i class="fa-solid fa-folder-open"></i><span>Projects</span></a>
+                <a href="{{ url_for('main.tasks') }}"><i class="fa-solid fa-list-check"></i><span>Tasks</span></a>
+                <a href="{{ url_for('main.kanban') }}"><i class="fa-solid fa-columns"></i><span>Kanban</span></a>
+                <a href="{{ url_for('main.calendar') }}"><i class="fa-solid fa-calendar-days"></i><span>Calendar</span></a>
+                <a href="{{ url_for('main.team') }}"><i class="fa-solid fa-users"></i><span>Team</span></a>
+                <a href="{{ url_for('main.messages') }}"><i class="fa-solid fa-message"></i><span>Messages</span></a>
+                <a href="{{ url_for('main.reports') }}"><i class="fa-solid fa-chart-line"></i><span>Reports</span></a>
+                <a href="{{ url_for('main.settings') }}"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+                <a href="{{ url_for('main.logout') }}"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+            </nav>
+        </aside>
+        {% endif %}
+
+        <main class="main-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="flash-stack">
+                {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

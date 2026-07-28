@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Student Project OS</p>
+        <h1>Welcome back, {{ current_user.username }} 👋</h1>
+        <p>Stay on top of deadlines, teamwork, and every milestone.</p>
+    </div>
+    <div class="header-actions">
+        <button class="btn btn-primary"><i class="fa-solid fa-plus"></i> New Project</button>
+        <button class="btn btn-secondary"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon accent-blue"><i class="fa-solid fa-folder-open"></i></div>
+        <div>
+            <h3>{{ active_projects }}</h3>
+            <p>Active Projects</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon accent-green"><i class="fa-solid fa-circle-check"></i></div>
+        <div>
+            <h3>{{ completed_projects }}</h3>
+            <p>Completed Projects</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon accent-purple"><i class="fa-solid fa-list-check"></i></div>
+        <div>
+            <h3>{{ pending_tasks }}</h3>
+            <p>Pending Tasks</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon accent-red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div>
+            <h3>{{ overdue_tasks }}</h3>
+            <p>Overdue Tasks</p>
+        </div>
+    </div>
+</div>
+
+<div class="content-grid">
+    <section class="panel panel-large">
+        <div class="panel-header">
+            <h2>Weekly Progress</h2>
+            <span class="chip">Updated live</span>
+        </div>
+        <canvas id="progressChart"></canvas>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <h2>Upcoming Deadlines</h2>
+            <a href="{{ url_for('main.tasks') }}">View all</a>
+        </div>
+        <ul class="list-stack">
+            {% for task in upcoming_deadlines %}
+            <li class="list-item">
+                <div>
+                    <strong>{{ task['title'] }}</strong>
+                    <p>{{ task['deadline'] }}</p>
+                </div>
+                <span class="chip">{{ task['priority'] }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+</div>
+
+<div class="content-grid">
+    <section class="panel">
+        <div class="panel-header">
+            <h2>Team Members</h2>
+            <a href="{{ url_for('main.team') }}">Manage</a>
+        </div>
+        <ul class="member-stack">
+            {% for member in members %}
+            <li class="member-card">
+                <div class="avatar">{{ member['name'][0] }}</div>
+                <div>
+                    <strong>{{ member['name'] }}</strong>
+                    <p>{{ member['role'] }}</p>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <h2>Recent Activities</h2>
+            <span class="chip">Feed</span>
+        </div>
+        <ul class="list-stack">
+            {% for notification in notifications %}
+            <li class="list-item">
+                <div>
+                    <strong>{{ notification['type'] }}</strong>
+                    <p>{{ notification['message'] }}</p>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+</div>
+
+<script>
+  const ctx = document.getElementById('progressChart');
+  if (ctx) {
+      new Chart(ctx, {
+          type: 'bar',
+          data: {
+              labels: ['Mon','Tue','Wed','Thu','Fri','Sat'],
+              datasets:[{
+                  label:'Task Completion',
+                  data:[48, 62, 58, 73, 81, 90],
+                  backgroundColor: ['#4f8cff', '#5b7cff', '#8d8eff', '#73c3ff', '#7af0c1', '#56d6a8']
+              }]
+          },
+          options: { responsive: true, plugins: { legend: { display: false } } }
+      });
+  }
+</script>
+{% endblock %}

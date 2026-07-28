@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Find anything fast</p>
+        <h1>Global Search</h1>
+        <p>Search projects, tasks, and team members instantly.</p>
+    </div>
+</div>
+<div class="panel">
+    <form method="get" class="form-grid">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search projects, tasks, or members">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+</div>
+<div class="project-list">
+    {% if results %}
+        {% for kind, item in results %}
+        <article class="project-card">
+            <div class="project-card__top">
+                <div>
+                    <h3>{{ item['name'] if kind == 'Project' else item['title'] if kind == 'Task' else item['name'] }}</h3>
+                    <p>{{ kind }}</p>
+                </div>
+                <span class="chip">{{ item['priority'] if 'priority' in item else '' }}</span>
+            </div>
+        </article>
+        {% endfor %}
+    {% else %}
+        <div class="panel"><p>No results yet. Try a different keyword.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

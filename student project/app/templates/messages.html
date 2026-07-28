@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Team communication</p>
+        <h1>Messages</h1>
+        <p>Share updates and keep communication flowing.</p>
+    </div>
+</div>
+<div class="panel">
+    <div class="panel-header">
+        <h2>Recent Messages</h2>
+        <span class="chip">Live feed</span>
+    </div>
+    {% for message in messages %}
+    <div class="message-bubble">
+        <strong>{{ message['sender'] }}</strong>
+        <p>{{ message['content'] }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
